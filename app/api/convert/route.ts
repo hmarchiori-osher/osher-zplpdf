@@ -23,17 +23,16 @@ export async function POST(req: NextRequest) {
 
   const { w, h } = parseDimensions(zpl);
 
-  // Labelary requires multipart/form-data (same as curl -F).
-  // octet-stream → 415, x-www-form-urlencoded → "no labels" on complex ZPL.
-  const form = new FormData();
-  form.append("data", new Blob([zpl], { type: "text/plain" }), "label.zpl");
-
+  // Labelary reads the raw POST body as ZPL — no form fields, no encoding.
   const labelaryRes = await fetch(
     `https://api.labelary.com/v1/printers/${DPMM}dpmm/labels/${w}x${h}/0/`,
     {
       method: "POST",
-      headers: { Accept: "image/png" },
-      body: form,
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded",
+        Accept: "image/png",
+      },
+      body: zpl,
     }
   );
 
