@@ -23,17 +23,17 @@ export async function POST(req: NextRequest) {
 
   const { w, h } = parseDimensions(zpl);
 
-  // Send raw ZPL as octet-stream — avoids URL-encoding mangling that causes
-  // Labelary to return "ZPL generated no labels" on complex commands like ^BQ.
+  // Labelary requires multipart/form-data (same as curl -F).
+  // octet-stream → 415, x-www-form-urlencoded → "no labels" on complex ZPL.
+  const form = new FormData();
+  form.append("data", new Blob([zpl], { type: "text/plain" }), "label.zpl");
+
   const labelaryRes = await fetch(
     `https://api.labelary.com/v1/printers/${DPMM}dpmm/labels/${w}x${h}/0/`,
     {
       method: "POST",
-      headers: {
-        "Content-Type": "application/octet-stream",
-        Accept: "image/png",
-      },
-      body: zpl,
+      headers: { Accept: "image/png" },
+      body: form,
     }
   );
 
