@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import ZplInput from "@/components/ZplInput";
 import LabelPreview from "@/components/LabelPreview";
 import DownloadPanel from "@/components/DownloadPanel";
@@ -63,13 +64,23 @@ export default function Home() {
       <main className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 py-10 px-4">
         <div className="max-w-2xl mx-auto flex flex-col gap-8">
           {/* Header */}
-          <div className="text-center">
-            <h1 className="text-3xl font-bold text-gray-900 tracking-tight">
-              ZPL → PDF
-            </h1>
-            <p className="mt-1 text-gray-500 text-sm">
-              Converta etiquetas ZPL para PDF, PNG ou impressão direta
-            </p>
+          <div className="flex flex-col items-center gap-3">
+            <Image
+              src="/osher-logo.png"
+              alt="Osher Technologies"
+              width={180}
+              height={60}
+              priority
+              className="object-contain"
+            />
+            <div className="text-center">
+              <h1 className="text-3xl font-bold text-gray-900 tracking-tight">
+                ZPL → PDF
+              </h1>
+              <p className="mt-1 text-gray-500 text-sm">
+                Converta etiquetas ZPL para PDF, PNG ou impressão direta
+              </p>
+            </div>
           </div>
 
           {/* Card */}
